@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HealthPro - Doctor List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(45deg, #0891b2 0%, #6366f1 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Montserrat', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 32px 48px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            backdrop-filter: blur(8px);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo img {
+            height: 52px;
+            margin-right: 12px;
+        }
+        .logo-text {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #162665;
+        }
+        .nav {
+            display: flex;
+            gap: 44px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #171717;
+            font-size: 1.6rem;
+            font-weight: 500;
+            padding-bottom: 2px;
+        }
+        .nav a.active {
+            border-bottom: 3px solid #162665;
+            color: #162665;
+        }
+        .container {
+            max-width: 1120px;
+            margin: 40px auto 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+        }
+        h2 {
+            text-align: center;
+            font-weight: 600;
+            color: #175ca3;
+            letter-spacing: 1px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 28px;
+            margin-top: 32px;
+        }
+        .card {
+            background: linear-gradient(135deg, #e7f0fd 85%, #cfe0f7 100%);
+            border-radius: 13px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            padding: 32px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: box-shadow .2s;
+        }
+        .card:hover {
+            box-shadow: 0 5px 18px rgba(23,92,163,0.17);
+        }
+        .card img {
+            width: 46px;
+            height: 46px;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 1.08rem;
+            color: #175ca3;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 4px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #175ca3;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .booking-options {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .booking-btn {
+            flex: 1;
+            padding: 16px;
+            border: 2px solid #175ca3;
+            background: #fff;
+            color: #175ca3;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .booking-btn:hover {
+            background: #f0f7ff;
+        }
+        .booking-btn.selected {
+            background: linear-gradient(90deg, #49c6e5 35%, #4361ee 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #175ca3;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #175ca3;
+            box-shadow: 0 0 0 3px rgba(23,92,163,0.1);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #49c6e5 35%, #4361ee 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover {
+            transform: scale(1.02);
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close:hover {
+            color: #000;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/premium.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <a href="healthpro_welcome.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                <img src="logo.png" alt="HealthPro Logo"/>
+                <span class="logo-text">HealthPro</span>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="healthpro_welcome.html">Home</a>
+            <a href="doctor.html" class="active">Doctor</a>
+            <a href="medicine.html">Medicine</a>
+            <a href="nurse.html">Nurse</a>
+        </nav>
+    </div>
+    <div class="container">
+        <h2>Browse Doctor Specialties</h2>
+        <div class="grid">
+            <div class="card" onclick="openBooking('General Physician')"><img src="https://cdn-icons-png.flaticon.com/512/854/854894.png"><div class="card-title">General Physician</div></div>
+            <div class="card" onclick="openBooking('Cardiologist')"><img src="https://cdn-icons-png.flaticon.com/512/854/854894.png"><div class="card-title">Cardiologist</div></div>
+            <div class="card" onclick="openBooking('Dermatologist')"><img src="https://cdn-icons-png.flaticon.com/512/892/892326.png"><div class="card-title">Dermatologist</div></div>
+            <div class="card" onclick="openBooking('Endocrinologist')"><img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png"><div class="card-title">Endocrinologist</div></div>
+            <div class="card" onclick="openBooking('Gastroenterologist')"><img src="https://cdn-icons-png.flaticon.com/512/685/685352.png"><div class="card-title">Gastroenterologist</div></div>
+            <div class="card" onclick="openBooking('Neurologist')"><img src="https://cdn-icons-png.flaticon.com/512/3625/3625247.png"><div class="card-title">Neurologist</div></div>
+            <div class="card" onclick="openBooking('Orthopedic Surgeon')"><img src="https://cdn-icons-png.flaticon.com/512/2226/2226562.png"><div class="card-title">Orthopedic Surgeon</div></div>
+            <div class="card" onclick="openBooking('Pediatrician')"><img src="https://cdn-icons-png.flaticon.com/512/2983/2983847.png"><div class="card-title">Pediatrician</div></div>
+            <div class="card" onclick="openBooking('Psychiatrist')"><img src="https://cdn-icons-png.flaticon.com/512/2761/2761357.png"><div class="card-title">Psychiatrist</div></div>
+            <div class="card" onclick="openBooking('Obstetrician/Gynecologist')"><img src="https://cdn-icons-png.flaticon.com/512/259/259493.png"><div class="card-title">Obstetrician/Gynecologist</div></div>
+            <div class="card" onclick="openBooking('Oncologist')"><img src="https://cdn-icons-png.flaticon.com/512/1041/1041457.png"><div class="card-title">Oncologist</div></div>
+            <div class="card" onclick="openBooking('Ophthalmologist')"><img src="https://cdn-icons-png.flaticon.com/512/3970/3970808.png"><div class="card-title">Ophthalmologist</div></div>
+            <div class="card" onclick="openBooking('ENT Specialist')"><img src="https://cdn-icons-png.flaticon.com/512/420/420705.png"><div class="card-title">ENT Specialist</div></div>
+            <div class="card" onclick="openBooking('Urologist')"><img src="https://cdn-icons-png.flaticon.com/512/1142/1142855.png"><div class="card-title">Urologist</div></div>
+            <div class="card" onclick="openBooking('Pulmonologist')"><img src="https://cdn-icons-png.flaticon.com/512/1015/1015437.png"><div class="card-title">Pulmonologist</div></div>
+            <div class="card" onclick="openBooking('Nephrologist')"><img src="https://cdn-icons-png.flaticon.com/512/284/284515.png"><div class="card-title">Nephrologist</div></div>
+            <div class="card" onclick="openBooking('Rheumatologist')"><img src="https://cdn-icons-png.flaticon.com/512/988/988477.png"><div class="card-title">Rheumatologist</div></div>
+            <div class="card" onclick="openBooking('Hematologist')"><img src="https://cdn-icons-png.flaticon.com/512/1995/1995816.png"><div class="card-title">Hematologist</div></div>
+            <div class="card" onclick="openBooking('Infectious Disease')"><img src="https://cdn-icons-png.flaticon.com/512/2437/2437822.png"><div class="card-title">Infectious Disease</div></div>
+            <div class="card" onclick="openBooking('Surgeon')"><img src="https://cdn-icons-png.flaticon.com/512/1322/1322447.png"><div class="card-title">Surgeon</div></div>
+            <div class="card" onclick="openBooking('Radiologist')"><img src="https://cdn-icons-png.flaticon.com/512/3198/3198604.png"><div class="card-title">Radiologist</div></div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBooking()">&times;</span>
+            <div class="modal-header">Book Appointment with <span id="specialtyName"></span></div>
+            
+            <div class="booking-options">
+                <button class="booking-btn selected" id="onlineBtn" onclick="selectBookingType('online')">Online</button>
+                <button class="booking-btn" id="offlineBtn" onclick="selectBookingType('offline')">Offline</button>
+            </div>
+
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" placeholder="+91-XXXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" placeholder="Age" min="1" max="120" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date *</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time Slot *</label>
+                    <select required>
+                        <option value="">Select Time</option>
+                        <option value="9:00 AM">9:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="2:00 PM">2:00 PM</option>
+                        <option value="3:00 PM">3:00 PM</option>
+                        <option value="4:00 PM">4:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Reason for Visit *</label>
+                    <input type="text" placeholder="Brief description of your concern" required>
+                </div>
+                <button type="submit" class="submit-btn">Confirm Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let selectedBookingType = 'online';
+
+        function openBooking(specialty) {
+            document.getElementById('specialtyName').textContent = specialty;
+            document.getElementById('bookingModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBooking() {
+            document.getElementById('bookingModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function selectBookingType(type) {
+            selectedBookingType = type;
+            document.getElementById('onlineBtn').classList.remove('selected');
+            document.getElementById('offlineBtn').classList.remove('selected');
+            if (type === 'online') {
+                document.getElementById('onlineBtn').classList.add('selected');
+            } else {
+                document.getElementById('offlineBtn').classList.add('selected');
+            }
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+            alert('Appointment booked successfully!\n\nType: ' + selectedBookingType.charAt(0).toUpperCase() + selectedBookingType.slice(1) + '\n\nWe will contact you soon with confirmation details.');
+            closeBooking();
+            document.getElementById('bookingForm').reset();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeBooking();
+            }
+        }
+    </script>

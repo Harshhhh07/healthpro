@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HealthPro Front Page</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(45deg, #0891b2 0%, #6366f1 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Montserrat', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .menubar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 32px 48px 32px 48px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            backdrop-filter: blur(8px);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo img {
+            height: 52px;
+            margin-right: 12px;
+        }
+        .logo-text {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #162665;
+        }
+        .nav {
+            display: flex;
+            gap: 44px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #171717;
+            font-size: 1.6rem;
+            font-weight: 500;
+            padding-bottom: 2px;
+        }
+        .nav a.active {
+            border-bottom: 3px solid #162665;
+            color: #162665;
+        }
+        .main-content {
+            display: flex;
+            justify-content: space-evenly;
+            gap: 40px;
+            margin-top: 60px;
+            padding: 40px;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+        }
+        .card {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            margin: 10px;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(44,44,44,0.08);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 42px rgba(44,44,44,0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .card-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-shadow: 0px 4px 16px rgba(0,0,0,0.4);
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/premium.css">
+</head>
+<body>
+    <!-- Top Menubar -->
+    <div class="menubar">
+        <div class="logo">
+            <a href="healthpro_welcome.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                <!-- Replace 'logo.png' with your HealthPro logo image file if needed -->
+                <img src="logo.png" alt="HealthPro Logo"/>
+                <span class="logo-text">HealthPro</span>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="healthpro_welcome.html" class="active">Home</a>
+            <a href="doctor.html">Doctor</a>
+            <a href="#">Medicine</a>
+            <a href="#">Nurse</a>
+        </nav>
+    </div>
+    <!-- Main Content Section -->
+    <div class="main-content">
+        <div class="card" onclick="window.location.href='doctor.html';">
+            <!-- Replace doctor.jpg with your actual doctor image -->
+            <img src="doctor.png" alt="Doctor"/>
+            <div class="card-text">Doctor</div>
+        </div>
+        <div class="card" onclick="window.location.href='medicine.html';">
+            <!-- Replace medicine.jpg with your actual medicine image -->
+            <img src="medicine.png" alt="Medicine"/>
+            <div class="card-text">Medicine</div>
+        </div>
+        <div class="card" onclick="window.location.href='nurse.html';">
+            <!-- Replace nurse.jpg with your actual nurse image -->
+            <img src="nurse.png" alt="Nurse"/>
+            <div class="card-text">Nurse</div>
+        </div>
+    </div>
+</body>
+</html>

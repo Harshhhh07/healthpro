@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HealthPro - Nurse Specialties</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(45deg, #0891b2 0%, #6366f1 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Montserrat', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 32px 48px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            backdrop-filter: blur(8px);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo img {
+            height: 52px;
+            margin-right: 12px;
+        }
+        .logo-text {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #162665;
+        }
+        .nav {
+            display: flex;
+            gap: 44px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #171717;
+            font-size: 1.6rem;
+            font-weight: 500;
+            padding-bottom: 2px;
+        }
+        .nav a.active {
+            border-bottom: 3px solid #162665;
+            color: #162665;
+        }
+        .container {
+            max-width: 1120px;
+            margin: 40px auto 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+        }
+        h2 {
+            text-align: center;
+            font-weight: 600;
+            color: #175ca3;
+            letter-spacing: 1px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 28px;
+            margin-top: 32px;
+        }
+        .card {
+            background: linear-gradient(135deg, #e7f0fd 85%, #cfe0f7 100%);
+            border-radius: 13px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            padding: 32px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: box-shadow .2s;
+        }
+        .card:hover {
+            box-shadow: 0 5px 18px rgba(23,92,163,0.17);
+        }
+        .card img {
+            width: 46px;
+            height: 46px;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 1.08rem;
+            color: #175ca3;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 4px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #175ca3;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .duration-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .duration-btn {
+            padding: 12px;
+            border: 2px solid #175ca3;
+            background: #fff;
+            color: #175ca3;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+        .duration-btn:hover {
+            background: #f0f7ff;
+        }
+        .duration-btn.selected {
+            background: linear-gradient(90deg, #49c6e5 35%, #4361ee 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #175ca3;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #175ca3;
+            box-shadow: 0 0 0 3px rgba(23,92,163,0.1);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #49c6e5 35%, #4361ee 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover {
+            transform: scale(1.02);
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close:hover {
+            color: #000;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/premium.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <a href="healthpro_welcome.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                <img src="logo.png" alt="HealthPro Logo"/>
+                <span class="logo-text">HealthPro</span>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="healthpro_welcome.html">Home</a>
+            <a href="doctor.html">Doctor</a>
+            <a href="medicine.html">Medicine</a>
+            <a href="nurse.html" class="active">Nurse</a>
+        </nav>
+    </div>
+    <div class="container">
+        <h2>Browse Nurse Specialties</h2>
+        <div class="grid">
+            <div class="card" onclick="openHiring('Registered Nurse (RN)')"><img src="https://cdn-icons-png.flaticon.com/512/3641/3641177.png"><div class="card-title">Registered Nurse (RN)</div></div>
+            <div class="card" onclick="openHiring('Nurse Practitioner (NP)')"><img src="https://cdn-icons-png.flaticon.com/512/3641/3641171.png"><div class="card-title">Nurse Practitioner (NP)</div></div>
+            <div class="card" onclick="openHiring('Pediatric Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/3463/3463292.png"><div class="card-title">Pediatric Nurse</div></div>
+            <div class="card" onclick="openHiring('Critical Care Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/694/694939.png"><div class="card-title">Critical Care Nurse</div></div>
+            <div class="card" onclick="openHiring('Emergency Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/2815/2815538.png"><div class="card-title">Emergency Nurse</div></div>
+            <div class="card" onclick="openHiring('Surgical Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/1035/1035328.png"><div class="card-title">Surgical Nurse</div></div>
+            <div class="card" onclick="openHiring('Community Health Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/3075/3075916.png"><div class="card-title">Community Health Nurse</div></div>
+            <div class="card" onclick="openHiring('Home Care Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/958/958381.png"><div class="card-title">Home Care Nurse</div></div>
+            <div class="card" onclick="openHiring('Obstetric Nurse (OB)')"><img src="https://cdn-icons-png.flaticon.com/512/680/680915.png"><div class="card-title">Obstetric Nurse (OB)</div></div>
+            <div class="card" onclick="openHiring('Oncology Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/1035/1035317.png"><div class="card-title">Oncology Nurse</div></div>
+            <div class="card" onclick="openHiring('Geriatric Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/958/958384.png"><div class="card-title">Geriatric Nurse</div></div>
+            <div class="card" onclick="openHiring('Psychiatric Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/3095/3095056.png"><div class="card-title">Psychiatric Nurse</div></div>
+            <div class="card" onclick="openHiring('Orthopedic Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/2379/2379148.png"><div class="card-title">Orthopedic Nurse</div></div>
+            <div class="card" onclick="openHiring('Neonatal Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/2771/2771402.png"><div class="card-title">Neonatal Nurse</div></div>
+            <div class="card" onclick="openHiring('Operating Room Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/3075/3075877.png"><div class="card-title">Operating Room Nurse</div></div>
+            <div class="card" onclick="openHiring('Rehabilitation Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/4547/4547325.png"><div class="card-title">Rehabilitation Nurse</div></div>
+            <div class="card" onclick="openHiring('School Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/1577/1577631.png"><div class="card-title">School Nurse</div></div>
+            <div class="card" onclick="openHiring('Travel Nurse')"><img src="https://cdn-icons-png.flaticon.com/512/3444/3444161.png"><div class="card-title">Travel Nurse</div></div>
+            <div class="card" onclick="openHiring('Others')"><img src="https://cdn-icons-png.flaticon.com/512/782/782370.png"><div class="card-title">Others</div></div>
+        </div>
+    </div>
+
+    <!-- Hiring Modal -->
+    <div id="hiringModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHiring()">&times;</span>
+            <div class="modal-header">Hire <span id="nurseName"></span></div>
+            
+            <div class="duration-options">
+                <button class="duration-btn selected" onclick="selectDuration('24h')">
+                    <strong>24 Hours</strong> - Round the clock care
+                </button>
+                <button class="duration-btn" onclick="selectDuration('12h')">
+                    <strong>12 Hours</strong> - Half day shifts
+                </button>
+                <button class="duration-btn" onclick="selectDuration('6h')">
+                    <strong>6 Hours</strong> - Part-time coverage
+                </button>
+                <button class="duration-btn" onclick="selectDuration('4h')">
+                    <strong>4 Hours</strong> - Limited time support
+                </button>
+            </div>
+
+            <form id="hiringForm" onsubmit="submitHiring(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" placeholder="+91-XXXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Patient Age *</label>
+                    <input type="number" placeholder="Age" min="1" max="120" required>
+                </div>
+                <div class="form-group">
+                    <label>Required Date *</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Medical Condition / Care Requirements *</label>
+                    <textarea placeholder="Describe the patient's condition and care needs" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Address *</label>
+                    <input type="text" placeholder="Complete address for home care" required>
+                </div>
+                <button type="submit" class="submit-btn">Request Nurse</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let selectedDuration = '24h';
+
+        function openHiring(specialty) {
+            document.getElementById('nurseName').textContent = specialty;
+            document.getElementById('hiringModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeHiring() {
+            document.getElementById('hiringModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function selectDuration(duration) {
+            selectedDuration = duration;
+            document.querySelectorAll('.duration-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            event.target.closest('.duration-btn').classList.add('selected');
+        }
+
+        function submitHiring(event) {
+            event.preventDefault();
+            const durationText = {
+                '24h': '24 Hours',
+                '12h': '12 Hours',
+                '6h': '6 Hours',
+                '4h': '4 Hours'
+            };
+            alert('Nurse Request Submitted Successfully!\n\nDuration: ' + durationText[selectedDuration] + '\n\nWe will verify your requirements and contact you soon with available nurses.');
+            closeHiring();
+            document.getElementById('hiringForm').reset();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('hiringModal');
+            if (event.target === modal) {
+                closeHiring();
+            }
+        }
+    </script>

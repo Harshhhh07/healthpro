@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HealthPro - Medicine Categories</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(45deg, #0891b2 0%, #6366f1 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Montserrat', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 32px 48px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            backdrop-filter: blur(8px);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo img {
+            height: 52px;
+            margin-right: 12px;
+        }
+        .logo-text {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #162665;
+        }
+        .nav {
+            display: flex;
+            gap: 44px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #171717;
+            font-size: 1.6rem;
+            font-weight: 500;
+            padding-bottom: 2px;
+        }
+        .nav a.active {
+            border-bottom: 3px solid #162665;
+            color: #162665;
+        }
+        .container {
+            max-width: 1120px;
+            margin: 40px auto 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+        }
+        h2 {
+            text-align: center;
+            font-weight: 600;
+            color: #175ca3;
+            letter-spacing: 1px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 28px;
+            margin-top: 32px;
+        }
+        .card {
+            background: linear-gradient(135deg, #e7f0fd 85%, #cfe0f7 100%);
+            border-radius: 13px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            padding: 32px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: box-shadow .2s;
+        }
+        .card:hover {
+            box-shadow: 0 5px 18px rgba(23,92,163,0.17);
+        }
+        .card img {
+            width: 46px;
+            height: 46px;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 1.08rem;
+            color: #175ca3;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 4px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+            overflow-y: auto;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #175ca3;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #175ca3;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #175ca3;
+            box-shadow: 0 0 0 3px rgba(23,92,163,0.1);
+        }
+        .quantity-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 6px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quantity-btn:hover {
+            border-color: #175ca3;
+            color: #175ca3;
+        }
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #49c6e5 35%, #4361ee 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover {
+            transform: scale(1.02);
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close:hover {
+            color: #000;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/premium.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <a href="healthpro_welcome.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                <img src="logo.png" alt="HealthPro Logo"/>
+                <span class="logo-text">HealthPro</span>
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="healthpro_welcome.html">Home</a>
+            <a href="doctor.html">Doctor</a>
+            <a href="medicine.html" class="active">Medicine</a>
+            <a href="nurse.html">Nurse</a>
+        </nav>
+    </div>
+    <div class="container">
+        <h2>Browse Medicine Categories</h2>
+        <div class="grid">
+            <div class="card" onclick="openMedicineModal('Antibiotics')"><img src="https://cdn-icons-png.flaticon.com/512/2983/2983894.png"><div class="card-title">Antibiotics</div></div>
+            <div class="card" onclick="openMedicineModal('Analgesics (Painkillers)')"><img src="https://cdn-icons-png.flaticon.com/512/484/484695.png"><div class="card-title">Analgesics (Painkillers)</div></div>
+            <div class="card" onclick="openMedicineModal('Antipyretics (Fever)')"><img src="https://cdn-icons-png.flaticon.com/512/1543/1543429.png"><div class="card-title">Antipyretics (Fever)</div></div>
+            <div class="card" onclick="openMedicineModal('Antiseptics')"><img src="https://cdn-icons-png.flaticon.com/512/913/913911.png"><div class="card-title">Antiseptics</div></div>
+            <div class="card" onclick="openMedicineModal('Antacids')"><img src="https://cdn-icons-png.flaticon.com/512/5541/5541036.png"><div class="card-title">Antacids</div></div>
+            <div class="card" onclick="openMedicineModal('Vitamins/Supplements')"><img src="https://cdn-icons-png.flaticon.com/512/3279/3279338.png"><div class="card-title">Vitamins/Supplements</div></div>
+            <div class="card" onclick="openMedicineModal('Cough & Cold')"><img src="https://cdn-icons-png.flaticon.com/512/3075/3075916.png"><div class="card-title">Cough & Cold</div></div>
+            <div class="card" onclick="openMedicineModal('Antihistamines (Allergy)')"><img src="https://cdn-icons-png.flaticon.com/512/2617/2617084.png"><div class="card-title">Antihistamines (Allergy)</div></div>
+            <div class="card" onclick="openMedicineModal('Diabetes Care')"><img src="https://cdn-icons-png.flaticon.com/512/2919/2919600.png"><div class="card-title">Diabetes Care</div></div>
+            <div class="card" onclick="openMedicineModal('Cardiac Medicines')"><img src="https://cdn-icons-png.flaticon.com/512/3798/3798236.png"><div class="card-title">Cardiac Medicines</div></div>
+            <div class="card" onclick="openMedicineModal('Injections')"><img src="https://cdn-icons-png.flaticon.com/512/3136/3136859.png"><div class="card-title">Injections</div></div>
+            <div class="card" onclick="openMedicineModal('Ointments/Creams')"><img src="https://cdn-icons-png.flaticon.com/512/1086/1086559.png"><div class="card-title">Ointments/Creams</div></div>
+            <div class="card" onclick="openMedicineModal('Eye/Ear Drops')"><img src="https://cdn-icons-png.flaticon.com/512/607/607626.png"><div class="card-title">Eye/Ear Drops</div></div>
+            <div class="card" onclick="openMedicineModal('Digestive Care')"><img src="https://cdn-icons-png.flaticon.com/512/2007/2007762.png"><div class="card-title">Digestive Care</div></div>
+            <div class="card" onclick="openMedicineModal('Skin Care')"><img src="https://cdn-icons-png.flaticon.com/512/4696/4696076.png"><div class="card-title">Skin Care</div></div>
+            <div class="card" onclick="openMedicineModal('Respiratory Medicines')"><img src="https://cdn-icons-png.flaticon.com/512/6717/6717875.png"><div class="card-title">Respiratory Medicines</div></div>
+            <div class="card" onclick="openMedicineModal('Women\'s Health')"><img src="https://cdn-icons-png.flaticon.com/512/747/747479.png"><div class="card-title">Women's Health</div></div>
+            <div class="card" onclick="openMedicineModal('Pediatric Medicines')"><img src="https://cdn-icons-png.flaticon.com/512/1067/1067495.png"><div class="card-title">Pediatric Medicines</div></div>
+            <div class="card" onclick="openMedicineModal('Chronic Disease')"><img src="https://cdn-icons-png.flaticon.com/512/7478/7478414.png"><div class="card-title">Chronic Disease</div></div>
+            <div class="card" onclick="openMedicineModal('Others')"><img src="https://cdn-icons-png.flaticon.com/512/1424/1424452.png"><div class="card-title">Others</div></div>
+        </div>
+    </div>
+
+    <!-- Medicine Order Modal -->
+    <div id="medicineModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMedicineModal()">&times;</span>
+            <div class="modal-header">Order <span id="medicineName"></span></div>
+            
+            <form id="medicineForm" onsubmit="submitMedicineOrder(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" placeholder="+91-XXXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Location *</label>
+                    <select required>
+                        <option value="">Select Location</option>
+                        <option value="Home Delivery">Home Delivery</option>
+                        <option value="Nearby Pharmacy">Nearby Pharmacy Pickup</option>
+                        <option value="Hospital">Hospital/Clinic</option>
+                        <option value="Office">Office/Workplace</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address *</label>
+                    <input type="text" placeholder="Complete delivery address" required>
+                </div>
+                <div class="form-group">
+                    <label>Number of Tablets/Units *</label>
+                    <div class="quantity-group">
+                        <button type="button" class="quantity-btn" onclick="decreaseQuantity()">−</button>
+                        <input type="number" class="quantity-input" id="medicineQuantity" value="1" min="1" max="100" readonly>
+                        <button type="button" class="quantity-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Prescription Required? *</label>
+                    <select required>
+                        <option value="">Select Option</option>
+                        <option value="Yes, I have prescription">Yes, I have prescription</option>
+                        <option value="No, OTC Medicine">No, OTC (Over-The-Counter)</option>
+                        <option value="Need Doctor Consultation">Need Doctor Consultation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <input type="text" placeholder="Any special instructions or preferences">
+                </div>
+                <button type="submit" class="submit-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openMedicineModal(medicineName) {
+            document.getElementById('medicineName').textContent = medicineName;
+            document.getElementById('medicineModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            document.getElementById('medicineQuantity').value = 1;
+        }
+
+        function closeMedicineModal() {
+            document.getElementById('medicineModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function increaseQuantity() {
+            const input = document.getElementById('medicineQuantity');
+            if (input.value < 100) {
+                input.value = parseInt(input.value) + 1;
+            }
+        }
+
+        function decreaseQuantity() {
+            const input = document.getElementById('medicineQuantity');
+            if (input.value > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function submitMedicineOrder(event) {
+            event.preventDefault();
+            const quantity = document.getElementById('medicineQuantity').value;
+            alert('Medicine Order Placed Successfully!\n\nQuantity: ' + quantity + ' units\n\nYour order will be delivered as per your selected location. Thank you!');
+            closeMedicineModal();
+            document.getElementById('medicineForm').reset();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('medicineModal');
+            if (event.target === modal) {
+                closeMedicineModal();
+            }
+        }
+    </script>
